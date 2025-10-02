@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vellora Suites | Hotel Reservation System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: 'Open Sans', Arial, sans-serif; margin: 0; color: #222; background: #f5f8fb; }
+    header { background: linear-gradient(90deg, #4f46e5 70%, #713871 100%); color: #fff; padding: 1.5em 0; }
+    .logo { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.8em; margin: 0; }
+    .header-flex { display: flex; align-items: center; justify-content: space-between; width: 90%; max-width: 1000px; margin: auto; }
+    nav a { color: #fff; margin-left: 2em; text-decoration: none; font-weight: 600; letter-spacing: 0.5px; transition: color 0.2s; }
+    nav a:hover { color: #FFD600; }
+    .hero { background: linear-gradient(100deg, #713871 0, #4f46e5 100%); color: #fff; padding: 4em 0 3em 0; text-align: center; }
+    .hero h2 { font-family: 'Montserrat', sans-serif; font-size: 2.5em; margin-bottom: 0.5em; }
+    .cta { background: #FFD600; color: #4f46e5; padding: 1em 2em; border: none; border-radius: 25px; font-weight: bold; margin-top: 1.5em; display: inline-block; font-size: 1.1em; text-decoration: none; }
+    .cta:hover { box-shadow: 0 4px 25px #FFD60077; }
+    section { padding: 3em 0; }
+    .section-alt { background: #fff; }
+    .container { width: 90%; max-width: 1000px; margin: auto; }
+    h2 { font-size: 2em; margin-bottom: 0.7em; color:#FFD60077 ; text-align: center;}
+    h3 { font-size: 1.5em; margin-bottom: 0.5em; color:#713871 ; }
+    .room-list { display: flex; gap: 2em; flex-wrap: wrap; justify-content: center; }
+    .room-card { background: #f7f7fd; border-radius: 15px; box-shadow: 0 4px 18px #4f46e560; padding: 1em; max-width: 260px; text-align: center; }
+    .room-card img { max-width: 100%; border-radius: 10px; }
+    .rate { display: block; margin: 1em 0 0.3em 0; color: #713871; font-weight: bold; font-size: 1.1em; }
+    form { display: flex; flex-wrap: wrap; gap: 1em; align-items: center; margin-bottom: 1.5em; }
+    form input, form select, form button { padding: 0.8em; border: 1px solid #4f46e5; border-radius: 7px; font-size: 1em; margin-bottom: 7px; }
+    form button { background: #4f46e5; color: #fff; border: none; cursor: pointer; }
+    form button:hover { background: #713871; }
+    .amenities { display: flex; flex-wrap: wrap; gap: 2em; justify-content: center; }
+    .amenity { background: #fff; border-radius: 10px; padding: 1em; max-width: 220px; box-shadow: 0px 4px 10px #ddd; text-align: center; }
+    .testimonials { display: flex; flex-direction: column; gap: 1.5em; max-width: 700px; margin: auto; }
+    .testimonial { background: #f7f7fd; padding: 1.5em; border-radius: 10px; box-shadow: 0 4px 18px #4f46e540; }
+    footer { background: #222; color: #eee; padding: 1em 0; text-align: center; font-size: 0.95em; margin-top: 2em; }
+    @media (max-width: 800px) { .room-list, .amenities { flex-direction: column; align-items: center; } .header-flex { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-flex">
+      <h1 class="logo">Vellora Suites</h1>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#guests">Guests</a>
+        <a href="#bookings">Bookings</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Welcome to Vellora Suites</h2>
+      <p>Experience refined luxury and world-class hospitality in the heart of the city. Book your perfect stay today.</p>
+      <a href="#bookings" class="cta">Reserve a Room</a>
+    </div>
+  </section>
+
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <h2>About Us</h2>
+      <p style="text-align:center; max-width:800px; margin:auto; line-height:1.6em;">
+        Situated in the bustling downtown of the city, Vellora Suites offers premium accommodation crafted with elegance and comfort.
+        Our hotel blends modern luxury with timeless charm, ensuring every guest enjoys a seamless and memorable stay.
+        Whether you're visiting for business or leisure, Vellora Suites promises a home away from home.
+      </p>
+    </div>
+  </section>
+
+  <section id="rooms" class="section">
+    <div class="container">
+      <h2>Rooms & Suites</h2>
+      <div class="room-list">
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Single Room">
+          <h3>Single Room</h3>
+          <p>Cozy and private, perfect for solo travelers.</p>
+          <span class="rate">₹2,500/night</span>
+        </div>
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=400&q=80" alt="Double Room">
+          <h3>Double Room</h3>
+          <p>Spacious for couples or friends, with elegant décor.</p>
+          <span class="rate">₹3,800/night</span>
+        </div>
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Suite">
+          <h3>Luxury Suite</h3>
+          <p>Ultimate comfort and space, luxury amenities included.</p>
+          <span class="rate">₹5,900/night</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="amenities" class="section section-alt">
+    <div class="container">
+      <h2>Hotel Amenities</h2>
+      <div class="amenities">
+        <div class="amenity"><h3>Free WiFi</h3><p>Seamless high-speed internet across the hotel.</p></div>
+        <div class="amenity"><h3>Spa & Wellness</h3><p>Relax and rejuvenate with our luxury spa services.</p></div>
+        <div class="amenity"><h3>Fine Dining</h3><p>Enjoy multi-cuisine dining with gourmet chefs.</p></div>
+        <div class="amenity"><h3>Swimming Pool</h3><p>Rooftop infinity pool with a stunning skyline view.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guests" class="section">
+    <div class="container">
+      <h2>Guest Registration</h2>
+      <form id="guestForm">
+        <input type="text" name="fullname" placeholder="Full Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <input type="email" name="email" placeholder="Email">
+        <input type="text" name="idproof" placeholder="ID Proof Type/Number" required>
+        <button type="submit">Register</button>
+      </form>
+      <div id="guestList"></div>
+    </div>
+  </section>
+
+  <section id="bookings" class="section section-alt">
+    <div class="container">
+      <h2>Room Booking</h2>
+      <form id="bookingForm">
+        <input type="text" name="guest" placeholder="Registered Guest Name" required>
+        <select name="roomtype" required>
+          <option value="">Room Type</option>
+          <option value="Single">Single</option>
+          <option value="Double">Double</option>
+          <option value="Suite">Suite</option>
+        </select>
+        <input type="date" name="checkin" required>
+        <input type="date" name="checkout" required>
+        <button type="submit">Book Now</button>
+      </form>
+      <div id="bookingList"></div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2>What Our Guests Say</h2>
+      <div class="testimonials">
+        <div class="testimonial"><p>"The hotel was beautiful and the staff was incredibly welcoming. Highly recommend the luxury suites!" – Ananya S.</p></div>
+        <div class="testimonial"><p>"Amazing stay. The dining experience and the spa were beyond expectations. Will come back soon!" – Rohit K.</p></div>
+        <div class="testimonial"><p>"Central location, beautiful rooms, and a seamless booking experience. Perfect for business trips." – Meera T.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <h2>Contact & Location</h2>
+      <p style="text-align:center;">Email: <a href="mailto:contact@vellorasuites.com">contact@vellorasuites.com</a> | Phone: +91-89001-23567</p>
+      <p style="text-align:center;">123 Luxury Lane, Downtown City, India</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      &copy; 2025 Vellora Suites. All rights reserved.
+    </div>
+  </footer>
+
+<script>
+  // Guest Registration
+  document.getElementById('guestForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const data = {
+      fullname: this.fullname.value,
+      phone: this.phone.value,
+      email: this.email.value,
+      idproof: this.idproof.value
+    };
+    fetch('/api/guests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(guest => {
+      document.getElementById('guestList').innerHTML += `<p>Guest registered: <strong>${guest.fullname}</strong></p>`;
+      this.reset();
+    }).catch(err => console.error(err));
+  });
+
+  // Room Booking
+  document.getElementById('bookingForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const data = {
+      guest: this.guest.value,
+      roomtype: this.roomtype.value,
+      checkin: this.checkin.value,
+      checkout: this.checkout.value
+    };
+    fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(booking => {
+      document.getElementById('bookingList').innerHTML += `<p>Booking: <strong>${booking.guest}</strong> in <em>${booking.roomtype}</em> from ${booking.checkin} to ${booking.checkout}</p>`;
+      this.reset();
+    }).catch(err => console.error(err));
+  });
+</script>
+
+</body>
+</html>
