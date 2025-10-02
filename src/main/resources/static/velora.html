@@ -49,14 +49,11 @@
         <a href="#testimonials">Testimonials</a>
         <a href="#contact">Contact</a>
         <a href="#location">Maps</a>
+        <a href="#feedback">Feedback</a>
         <a href="#faqs">FAQS</a>
-        
-
       </nav>
     </div>
   </header>
-
-
 
 
   <section class="hero">
@@ -269,6 +266,47 @@ accBtns.forEach(btn => {
     </div>
   </section>
 
+  <section id="events" class="section section-alt">
+  <div class="container">
+    <h2>Event Booking</h2>
+    <form id="eventForm">
+      <input type="text" name="guest" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="date" name="eventDate" required>
+      <input type="number" name="guests" placeholder="Number of Guests" required>
+      <textarea name="details" placeholder="Event Details" required></textarea>
+      <button type="submit">Book Event</button>
+    </form>
+    <div id="eventList"></div>
+  </div>
+</section>
+
+<script>
+document.getElementById('eventForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const data = {
+    guest: this.guest.value,
+    email: this.email.value,
+    eventDate: this.eventDate.value,
+    guests: this.guests.value,
+    details: this.details.value
+  };
+
+  fetch('/api/events', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(event => {
+    document.getElementById('eventList').innerHTML += 
+      `<p>Event booked: <strong>${event.guest}</strong> for ${event.guests} guests on ${event.eventDate}</p>`;
+    this.reset();
+  }).catch(err => console.error(err));
+});
+</script>
+
+
   <section class="stats">
   <div>
     <h2>500+</h2>
@@ -389,6 +427,51 @@ button {
 }
 button:hover {background: #e76f51;}
 </style>
+
+<section id="feedback" class="section">
+  <div class="container">
+    <h2>Guest Feedback</h2>
+    <form id="feedbackForm">
+      <input type="text" name="guest" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <select name="rating" required>
+        <option value="">Rating</option>
+        <option value="5">Excellent</option>
+        <option value="4">Very Good</option>
+        <option value="3">Good</option>
+        <option value="2">Average</option>
+        <option value="1">Poor</option>
+      </select>
+      <textarea name="comments" placeholder="Your Comments" required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+    <div id="feedbackList"></div>
+  </div>
+</section>
+
+<script>
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const data = {
+    guest: this.guest.value,
+    email: this.email.value,
+    rating: this.rating.value,
+    comments: this.comments.value
+  };
+
+  fetch('/api/feedback', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(feedback => {
+    document.getElementById('feedbackList').innerHTML += 
+      `<p><strong>${feedback.guest}</strong> rated <em>${feedback.rating}/5</em>: ${feedback.comments}</p>`;
+    this.reset();
+  }).catch(err => console.error(err));
+});
+</script>
 
 <section id="location" class="section">
   <div class="container">
