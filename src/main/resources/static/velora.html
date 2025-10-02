@@ -5,20 +5,20 @@
   <title>Vellora Suites | Hotel Reservation System</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    body { font-family: 'Open Sans', Arial, sans-serif; margin: 0; color: #222; background: #f5f8fb; }
-    header { background: linear-gradient(90deg, #4f46e5 70%, #713871 100%); color: #fff; padding: 1.5em 0; }
+    body { font-family: 'Open Sans', Arial, sans-serif; margin: 0; color: #222; background: #f2eaf5; }
+    header { background: linear-gradient(90deg, #441664 70%, #713871 100%); color: #fff; padding: 1.5em 0; }
     .logo { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.8em; margin: 0; }
     .header-flex { display: flex; align-items: center; justify-content: space-between; width: 90%; max-width: 1000px; margin: auto; }
     nav a { color: #fff; margin-left: 2em; text-decoration: none; font-weight: 600; letter-spacing: 0.5px; transition: color 0.2s; }
     nav a:hover { color: #FFD600; }
-    .hero { background: linear-gradient(100deg, #713871 0, #4f46e5 100%); color: #fff; padding: 4em 0 3em 0; text-align: center; }
+    .hero { background: linear-gradient(100deg, #e46ae4 0, #4f46e5 100%); color: #fff; padding: 4em 0 3em 0; text-align: center; }
     .hero h2 { font-family: 'Montserrat', sans-serif; font-size: 2.5em; margin-bottom: 0.5em; }
     .cta { background: #FFD600; color: #4f46e5; padding: 1em 2em; border: none; border-radius: 25px; font-weight: bold; margin-top: 1.5em; display: inline-block; font-size: 1.1em; text-decoration: none; }
     .cta:hover { box-shadow: 0 4px 25px #FFD60077; }
     section { padding: 3em 0; }
     .section-alt { background: #fff; }
     .container { width: 90%; max-width: 1000px; margin: auto; }
-    h2 { font-size: 2em; margin-bottom: 0.7em; color:#FFD60077 ; text-align: center;}
+    h2 { font-size: 2em; margin-bottom: 0.7em; color:#e0c332b0 ; text-align: center;}
     h3 { font-size: 1.5em; margin-bottom: 0.5em; color:#713871 ; }
     .room-list { display: flex; gap: 2em; flex-wrap: wrap; justify-content: center; }
     .room-card { background: #f7f7fd; border-radius: 15px; box-shadow: 0 4px 18px #4f46e560; padding: 1em; max-width: 260px; text-align: center; }
@@ -48,17 +48,60 @@
         <a href="#bookings">Bookings</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#contact">Contact</a>
+        <a href="#location">Maps</a>
+        <a href="#faqs">FAQS</a>
+        
+
       </nav>
     </div>
   </header>
 
+
+
+
   <section class="hero">
-    <div class="container">
-      <h2>Welcome to Vellora Suites</h2>
-      <p>Experience refined luxury and world-class hospitality in the heart of the city. Book your perfect stay today.</p>
-      <a href="#bookings" class="cta">Reserve a Room</a>
-    </div>
+    <canvas id="heroParticles" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;"></canvas>
+<div style="position:relative; z-index:1;">
+  <h2>Welcome to Vellora Suites</h2>
+  <p>Experience refined luxury and world-class hospitality in the heart of the city.</p>
+  <a href="#bookings" class="cta">Reserve a Room</a>
+</div>
   </section>
+
+  <div class="carousel">
+  <img src="https://picsum.photos/id/1018/800/400" class="active">
+  <img src="https://picsum.photos/id/1015/800/400">
+  <img src="https://picsum.photos/id/1019/800/400">
+</div>
+
+<style>
+.carousel {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.carousel img {
+  width: 100%;
+  display: none;
+  border-radius: 15px;
+}
+.carousel img.active {
+  display: block;
+}
+</style>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".carousel img");
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 3000);
+</script>
 
   <section id="about" class="section section-alt">
     <div class="container">
@@ -123,6 +166,90 @@
     </div>
   </section>
 
+  <section id="gallery" class="section section-alt">
+  <div class="container">
+    <h2 style="text-align:center; margin-bottom:20px;">Explore Our Rooms & Surroundings</h2>
+    <div class="slider">
+      <div class="slides">
+      
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Hotel Room 2">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Pool View">
+       
+      </div>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.slider { position: relative; width: 80%; max-width: 800px; margin: 30px auto; overflow: hidden; border-radius: 15px; }
+.slides img { width: 100%; display: none; border-radius: 10px; }
+.slides img.active { display: block; }
+button.prev, button.next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0,0,0,0.5); color: #fff; border: none; padding: 10px; cursor: pointer; border-radius: 50%;
+}
+button.prev { left: 10px; }
+button.next { right: 10px; }
+button.prev:hover, button.next:hover { background: rgba(0,0,0,0.7); }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  let slideIndex = 0;
+  const slides = document.querySelectorAll(".slides img");
+  const totalSlides = slides.length;
+
+  function showSlide(index) {
+    slides.forEach((img, i) => img.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  setInterval(() => {
+    slideIndex = (slideIndex + 1) % totalSlides;
+    showSlide(slideIndex);
+  }, 3000);
+
+  document.querySelector(".prev").addEventListener("click", () => {
+    slideIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+    showSlide(slideIndex);
+  });
+  document.querySelector(".next").addEventListener("click", () => {
+    slideIndex = (slideIndex + 1) % totalSlides;
+    showSlide(slideIndex);
+  });
+});
+</script>
+
+  <section id="faqs" class="section section-alt">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="accordion">
+      <button class="accordion-btn">What is the check-in/check-out time?</button>
+      <div class="accordion-content"><p>Check-in: 2 PM | Check-out: 12 PM</p></div>
+      <button class="accordion-btn">Do you offer free parking?</button>
+      <div class="accordion-content"><p>Yes, free valet and self-parking available.</p></div>
+      <button class="accordion-btn">Are pets allowed?</button>
+      <div class="accordion-content"><p>Pets are not allowed inside the hotel premises.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.accordion-btn { background:#4f46e5; color:white; cursor:pointer; padding:10px; border:none; width:100%; text-align:left; margin-bottom:5px; border-radius:5px; }
+.accordion-content { display:none; padding:10px; border:1px solid #4f46e5; border-radius:5px; margin-bottom:10px; background:#f7f7fd; }
+</style>
+
+<script>
+const accBtns = document.querySelectorAll('.accordion-btn');
+accBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.nextElementSibling.style.display = btn.nextElementSibling.style.display === 'block' ? 'none' : 'block';
+  });
+});
+</script>
+
   <section id="bookings" class="section section-alt">
     <div class="container">
       <h2>Room Booking</h2>
@@ -142,6 +269,67 @@
     </div>
   </section>
 
+  <section class="stats">
+  <div>
+    <h2>500+</h2>
+    <p>Happy Guests</p>
+  </div>
+  <div>
+    <h2>120</h2>
+    <p>Luxury Rooms</p>
+  </div>
+  <div>
+    <h2>15</h2>
+    <p>Years of Service</p>
+  </div>
+</section>
+
+<style>
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 40px;
+  background: linear-gradient(45deg, #ff7e5f, #feb47b);
+  color: white;
+  border-radius: 20px;
+  margin: 40px auto;
+  width: 80%;
+}
+.stats div {text-align: center;}
+.stats h2 {font-size: 2.5rem; margin-bottom: 10px;}
+</style>
+<section class="stats">
+  <div>
+    <h2>500+</h2>
+    <p>Happy Guests</p>
+  </div>
+  <div>
+    <h2>120</h2>
+    <p>Luxury Rooms</p>
+  </div>
+  <div>
+    <h2>15</h2>
+    <p>Years of Service</p>
+  </div>
+</section>
+
+<style>
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 40px;
+  background: linear-gradient(45deg, #e0a1ce, #2f57ac);
+  color: white;
+  border-radius: 20px;
+  margin: 40px auto;
+  width: 80%;
+}
+.stats div {text-align: center;}
+.stats h2 {font-size: 2.5rem; margin-bottom: 10px;}
+</style>
+
   <section id="testimonials" class="section">
     <div class="container">
       <h2>What Our Guests Say</h2>
@@ -153,6 +341,62 @@
     </div>
   </section>
 
+  <form class="floating-form">
+  <div class="form-group">
+    <input type="text" required>
+    <label>Name</label>
+  </div>
+  <div class="form-group">
+    <input type="email" required>
+    <label>Email</label>
+  </div>
+  <div class="form-group">
+    <textarea required></textarea>
+    <label>Message</label>
+  </div>
+  <button type="submit">Send</button>
+</form>
+
+<style>
+.floating-form {width: 300px; margin: 30px auto;}
+.form-group {position: relative; margin-bottom: 20px;}
+.floating-form input, .floating-form textarea {
+  width: 100%; padding: 10px;
+  border: 1px solid #ccc; border-radius: 5px;
+}
+.floating-form label {
+  position: absolute;
+  left: 10px; top: 10px;
+  color: gray;
+  transition: 0.3s;
+  pointer-events: none;
+}
+.floating-form input:focus + label,
+.floating-form input:valid + label,
+.floating-form textarea:focus + label,
+.floating-form textarea:valid + label {
+  top: -10px;
+  font-size: 0.8rem;
+  color: #ff7e5f;
+}
+button {
+  padding: 10px 20px;
+  background: #ff7e5f;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+button:hover {background: #e76f51;}
+</style>
+
+<section id="location" class="section">
+  <div class="container">
+    <h2 style="text-align:center;">Find Us Here</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.123456789!2d72.8333!3d19.1234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b123456789%3A0xabcdef123456789!2sYour+Hotel+Name!5e0!3m2!1sen!2sin!4v1234567890" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
   <section id="contact" class="section section-alt">
     <div class="container">
       <h2>Contact & Location</h2>
@@ -160,6 +404,31 @@
       <p style="text-align:center;">123 Luxury Lane, Downtown City, India</p>
     </div>
   </section>
+
+<script>
+const contactForm = document.querySelector('.floating-form');
+
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = contactForm.querySelector('input[type="text"]').value;
+    const email = contactForm.querySelector('input[type="email"]').value;
+    const message = contactForm.querySelector('textarea').value;
+
+    fetch('http://localhost:8080/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert('Message sent successfully!');
+        contactForm.reset();
+    })
+    .catch(err => console.error(err));
+});
+</script>
+
 
   <footer>
     <div class="container">
@@ -209,6 +478,46 @@
       this.reset();
     }).catch(err => console.error(err));
   });
+</script>
+
+<script>
+const canvas = document.getElementById('heroParticles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = 400; // same as hero height
+
+let particles = [];
+for(let i=0;i<100;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*2+1,
+    d: Math.random()*2
+  });
+}
+
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+  ctx.beginPath();
+  for(let i=0;i<particles.length;i++){
+    let p = particles[i];
+    ctx.moveTo(p.x, p.y);
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2, true);
+  }
+  ctx.fill();
+  updateParticles();
+}
+
+function updateParticles(){
+  for(let i=0;i<particles.length;i++){
+    let p = particles[i];
+    p.y += 0.5*p.d;
+    if(p.y>canvas.height){ p.y=0; p.x=Math.random()*canvas.width; }
+  }
+}
+
+setInterval(drawParticles, 30);
 </script>
 
 </body>
